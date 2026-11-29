@@ -1,0 +1,18 @@
+import csv
+
+with open("favorites.csv", "r") as file:
+
+    reader = csv.DictReader(file)
+
+    counts = {}
+
+
+    for row in reader:
+        favorite = row["linguage"]
+        if favorite not in counts:
+            counts[favorite] = 0
+        counts[favorite] +=1
+
+for favorite in counts:
+    print(favorite, counts[favorite])
+
